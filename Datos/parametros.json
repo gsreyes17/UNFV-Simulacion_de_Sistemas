@@ -1,0 +1,52 @@
+{
+  "n_incidentes": 24918,
+  "llegadas": {
+    "distribucion": "expon",
+    "media_min": 20.431873821086004,
+    "desv_min": 300.8443402318196,
+    "scale": 20.431873821086004,
+    "ks_D": 0.6163558241158145,
+    "descriptivos": {
+      "media": 20.431873821086004,
+      "mediana": 2.0,
+      "minimo": 0.0,
+      "maximo": 19749.0,
+      "desv": 300.8443402318196,
+      "p25": 1.0,
+      "p75": 4.0,
+      "p90": 11.0,
+      "p95": 30.0
+    }
+  },
+  "servicio": {
+    "distribucion": "lognorm",
+    "media_calendario_min": 10708.1709042576,
+    "desv_calendario_min": 31990.991909514683,
+    "s_calendario": 1.5149558398679146,
+    "scale_calendario": 3398.9327578039006,
+    "s_mle": 3.2177135713566183,
+    "scale_mle": 556.026188501981,
+    "ks_D_mle": 0.10807948243008414,
+    "media_efectiva_min": 50.0,
+    "s_efectivo": 0.8325546111576977,
+    "descriptivos": {
+      "media": 10708.1709042576,
+      "mediana": 1334.0,
+      "minimo": 1.0,
+      "maximo": 484210.0,
+      "desv": 31990.991909514683,
+      "p25": 25.0,
+      "p75": 8920.0,
+      "p90": 22894.0,
+      "p95": 42825.29999999973
+    }
+  },
+  "prioridades": {
+    "1 - Critical": 0.007424351874147203,
+    "2 - High": 0.01248093747491773,
+    "3 - Moderate": 0.9503571715225941,
+    "4 - Low": 0.02973753912834096
+  },
+  "p_primer_contacto": 0.5437434786098403,
+  "pct_made_sla": 0.9999598683682479
+}

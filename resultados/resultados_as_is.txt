@@ -1,0 +1,49 @@
+==============================================================================
+RESULTADOS DEL MODELO AS-IS - Mesa de Ayuda de Gestión de Incidentes de TI
+==============================================================================
+Configuración: 3 analistas | horizonte 10080 min (1 semana) | 30 réplicas | semilla base 1000
+Llegadas ~ Expon(media=20.43 min) | Servicio ~ Lognorm(s=0.833, media efectiva=50 min/ticket) | P(resuelto 1er contacto)=0.544 | máx 3 reasignaciones
+Escenario: Normal (AS-IS)
+  Tickets llegados (promedio/replica):      494.9
+  Tiempo promedio de espera en cola:         50.8 ± 8.7 min (IC95)
+  Tiempo promedio en el sistema:            100.8 ± 9.1 min (IC95)
+  Utilización de analistas:                  81.4 ± 1.4 %
+  Longitud promedio de cola (Lq):             2.5 ± 0.4 tickets
+  Throughput (tickets completados/sem):     489.6 ± 8.1
+  Tickets dentro del SLA (espera <= 30 min):   59.3 ± 3.6 %
+  Tickets completados en la semana:          98.9 %
+
+Escenario: Optimista (servicio -20%)
+  Tickets llegados (promedio/replica):      492.3
+  Tiempo promedio de espera en cola:         14.2 ± 2.1 min (IC95)
+  Tiempo promedio en el sistema:             54.0 ± 2.3 min (IC95)
+  Utilización de analistas:                  64.7 ± 1.4 %
+  Longitud promedio de cola (Lq):             0.7 ± 0.1 tickets
+  Throughput (tickets completados/sem):     488.8 ± 9.2
+  Tickets dentro del SLA (espera <= 30 min):   85.3 ± 2.2 %
+  Tickets completados en la semana:          99.3 %
+
+Escenario: Pesimista (llegadas +30%)
+  Tickets llegados (promedio/replica):      639.6
+  Tiempo promedio de espera en cola:        357.7 ± 77.4 min (IC95)
+  Tiempo promedio en el sistema:            406.7 ± 77.6 min (IC95)
+  Utilización de analistas:                  97.5 ± 0.8 %
+  Longitud promedio de cola (Lq):            28.3 ± 6.2 tickets
+  Throughput (tickets completados/sem):     583.6 ± 7.3
+  Tickets dentro del SLA (espera <= 30 min):   14.3 ± 3.7 %
+  Tickets completados en la semana:          91.4 %
+
+Escenario: Calendario real (servicio ~10708 min, sin reescalar)
+  Tickets llegados (promedio/replica):      488.5
+  Tiempo promedio de espera en cola:       1259.8 ± 518.8 min (IC95)
+  Tiempo promedio en el sistema:           3295.8 ± 693.9 min (IC95)
+  Utilización de analistas:                  99.7 ± 0.1 %
+  Longitud promedio de cola (Lq):           238.8 ± 4.7 tickets
+  Throughput (tickets completados/sem):       4.1 ± 1.0
+  Tickets dentro del SLA (espera <= 30 min):   39.1 ± 13.2 %
+  Tickets completados en la semana:           0.8 %
+
+Nota: en el escenario 'Calendario real' el tiempo de servicio usa la lognormal ajustada
+sin reescalar (media ~10708 min = 7.4 días): la utilización llega a ~100% y casi ningún
+ticket se completa en la semana -> el sistema colapsa. Esto justifica modelar el tiempo
+EFECTIVO de atención (50 min) y documentarlo en Verificación y Validación.

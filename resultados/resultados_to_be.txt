@@ -1,0 +1,38 @@
+==============================================================================
+RESULTADOS DEL MODELO TO-BE - Mesa de Ayuda de Gestión de Incidentes de TI
+==============================================================================
+Mejoras: bot de triage Nivel 0 (resuelve 15% de incidentes menores en 1-3 min)
+         + 1 analista adicional (3 -> 4).
+Configuración: horizonte 10080 min (1 semana) | 30 réplicas | mismas semillas que AS-IS (common random numbers, base 1000) | SLA de espera 30 min
+
+Escenario: Normal (AS-IS)
+  Tickets llegados (promedio/replica):      494.9
+  Tiempo promedio de espera en cola:         50.8 ± 8.7 min (IC95)
+  Tiempo promedio en el sistema:            100.8 ± 9.1 min (IC95)
+  Utilización de analistas:                  81.4 ± 1.4 %
+  Longitud promedio de cola (Lq):             2.5 ± 0.4 tickets
+  Throughput (tickets completados/sem):     489.6 ± 8.1
+  Tickets dentro del SLA (espera <= 30 min):   59.3 ± 3.6 %
+  Tickets completados en la semana:          98.9 %
+
+Escenario: TO-BE (bot Nivel 0 15% + 4 analistas)
+  Tickets llegados (promedio/replica):      502.4
+  Tiempo promedio de espera en cola:          3.7 ± 0.6 min (IC95)
+  Tiempo promedio en el sistema:             46.0 ± 1.1 min (IC95)
+  Utilización de analistas:                  52.3 ± 1.0 %
+  Longitud promedio de cola (Lq):             0.2 ± 0.0 tickets
+  Throughput (tickets completados/sem):     500.5 ± 7.8
+  Tickets dentro del SLA (espera <= 30 min):   96.5 ± 0.8 %
+  Tickets completados en la semana:          99.6 %
+  Resueltos por bot Nivel 0 (prom/replica):   75.1
+
+------------------------------------------------------------------------------
+TABLA COMPARATIVA AS-IS vs TO-BE (README, sección 17)
+------------------------------------------------------------------------------
+Indicador                                   AS-IS      TO-BE    Variación
+Tiempo promedio de espera (min)              50.8        3.7       -92.7%
+Tiempo promedio en sistema (min)            100.8       46.0       -54.4%
+Utilización de analistas (%)                 81.4       52.3       -35.8%
+Longitud promedio de cola (tickets)           2.5        0.2       -92.6%
+Throughput (tickets/semana)                 489.6      500.5        +2.2%
+Porcentaje SLA cumplido (%)                  59.3       96.5       +62.7%
