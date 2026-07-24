@@ -12,7 +12,9 @@
 - https://github.com/gsreyes17/UNFV-Simulacion_de_Sistemas 
 
 **Título del Proyecto:** Diseño, implementación y análisis de un modelo de simulación para la mejora del proceso de Gestión de Incidentes de TI.
-**Dataset Utilizado:** `incident_event_log.csv` (Incident Management Process Enriched Event Log) 
+
+**Dataset Utilizado:** `incident_event_log.csv` (Incident Management Process Enriched Event Log)
+
 **URL Dataset:** https://www.kaggle.com/datasets/winmedals/incident-event-log-dataset
 
 ---

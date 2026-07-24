@@ -1,7 +1,7 @@
-"""Análisis estadístico del dataset incident_event_log.csv.
+"""
+Análisis estadístico del dataset incident_event_log.csv.
 
-Paso 1 del flujo de trabajo (Objetivo específico 1 del README):
-lee el event log tipo ServiceNow, lo consolida a un registro por incidente
+Consolida el event log tipo ServiceNow en un registro por incidente
 y estima los parámetros de entrada del modelo de simulación:
 
   - Tiempos entre llegadas  -> Distribución Exponencial (scipy.stats.expon)
@@ -15,25 +15,6 @@ Genera:
   Datos/salidas.txt                  muestras de tiempos de servicio (min)
   resultados/graficos/hist_llegadas.png
   resultados/graficos/hist_servicio.png
-
-Notas metodológicas (ver sección V&V del informe):
-
-1. El tiempo de servicio CALENDARIO (resolved_at - opened_at) promedia
-   ~10 708 min (~7.4 días) porque incluye noches, fines de semana y tiempos
-   muertos del ticket; no es tiempo efectivo de atención del analista.
-   (El README cita 5 151 min de una estimación preliminar; con las fechas
-   parseadas correctamente como día/mes/año el valor es 10 708 min.)
-2. Para el escenario "calendario real" la lognormal se parametriza por
-   MÉTODO DE MOMENTOS (preserva la media y el CV muestrales). El ajuste MLE
-   se reporta como referencia, pero con esta cola tan pesada sobreestima la
-   media (~68 días) y no es utilizable en el modelo.
-3. Para el modelo principal se usa un tiempo EFECTIVO total de atención de
-   50 min por ticket (README, sección 12) con lognormal de CV = 1
-   (s = sqrt(ln 2)), ya que la variabilidad del tiempo calendario (CV ~ 3)
-   refleja pausas administrativas y no el trabajo real del analista.
-4. La media entre llegadas incluye los deltas de 0 min (timestamps con
-   resolución de minuto): así se obtiene la tasa real de 20.43 min que
-   reporta el README.
 """
 
 import json
@@ -51,7 +32,7 @@ BASE = Path(__file__).resolve().parent.parent
 CSV = BASE / "Datos" / "incident_event_log.csv"
 GRAFICOS = BASE / "resultados" / "graficos"
 
-MEDIA_SERVICIO_EFECTIVA = 50.0        # min por ticket, según README sección 12
+MEDIA_SERVICIO_EFECTIVA = 50.0          # min por ticket
 S_EFECTIVO = float(np.sqrt(np.log(2)))  # forma lognormal con CV = 1
 
 

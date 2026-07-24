@@ -1,31 +1,4 @@
-"""Modelo de simulación AS-IS de la Mesa de Ayuda de TI (SimPy).
-
-Simulación de eventos discretos del proceso de Gestión de Incidentes
-(README, secciones 7, 12 y 14-15):
-
-  - Llegadas de tickets ~ Exponencial (media estimada del dataset).
-  - Cola única con disciplina por prioridad (1-Critical primero):
-    simpy.PriorityResource con NUM_ANALISTAS servidores.
-  - Tiempo de servicio ~ Lognormal (forma ajustada al dataset, media
-    efectiva de 50 min; ver analisis_datos.py).
-  - Compuerta ¿resuelto? ~ Bernoulli(p_primer_contacto); si no se resuelve
-    el ticket se reasigna (vuelve a la cola) hasta MAX_REASIGNACIONES veces.
-
-Corre N_REPLICAS réplicas independientes de una semana (10 080 min) por
-escenario y reporta media, desviación estándar e IC95 (t de Student) de:
-tiempo promedio de espera, tiempo en sistema, utilización de analistas y
-% de tickets dentro del SLA de espera.
-
-Escenarios (README, sección 15):
-  Normal      parámetros estimados del dataset
-  Optimista   tiempo de servicio -20% (base de conocimiento)
-  Pesimista   tasa de llegadas +30%
-  Calendario real  servicio lognormal SIN reescalar (media ~10 708 min):
-                   evidencia el colapso del sistema y justifica el uso de
-                   la media efectiva (ver sección V&V del informe).
-
-Requiere haber corrido antes:  python modelo/analisis_datos.py
-"""
+# Modelo de simulación AS-IS de la Mesa de Ayuda de TI (SimPy).
 
 import json
 from pathlib import Path
@@ -75,7 +48,7 @@ def correr_replica(seed: int, params: dict, media_llegadas: float,
     else:
         media_total = params["servicio"]["media_efectiva_min"]
         s = params["servicio"]["s_efectivo"]
-    # E[lognorm(s, scale)] = scale * exp(s^2/2)
+        
     scale = (media_total / e_pasadas) / np.exp(s ** 2 / 2) * factor_servicio
     nombres_prio = list(params["prioridades"].keys())
     probs_prio = list(params["prioridades"].values())

@@ -42,8 +42,3 @@ Escenario: Calendario real (servicio ~10708 min, sin reescalar)
   Throughput (tickets completados/sem):       4.1 ± 1.0
   Tickets dentro del SLA (espera <= 30 min):   39.1 ± 13.2 %
   Tickets completados en la semana:           0.8 %
-
-Nota: en el escenario 'Calendario real' el tiempo de servicio usa la lognormal ajustada
-sin reescalar (media ~10708 min = 7.4 días): la utilización llega a ~100% y casi ningún
-ticket se completa en la semana -> el sistema colapsa. Esto justifica modelar el tiempo
-EFECTIVO de atención (50 min) y documentarlo en Verificación y Validación.

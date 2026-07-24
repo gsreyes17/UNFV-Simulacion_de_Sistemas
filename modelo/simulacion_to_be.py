@@ -1,19 +1,4 @@
-"""Modelo de simulación TO-BE de la Mesa de Ayuda de TI (SimPy).
-
-Propuesta de mejora (README, sección 16) sobre el mismo motor de eventos
-discretos de simulacion_as_is.py:
-
-  1. Triage automatizado: un bot de Nivel 0 resuelve el 15% de los
-     incidentes menores en 1-3 min, sin pasar por la cola de analistas.
-  2. Redistribución de recursos: capacidad de 4 analistas (3 + 1).
-
-Se corren los mismos escenarios y semillas que el AS-IS (common random
-numbers), de modo que la diferencia observada se debe al cambio de diseño
-y no al azar. Genera resultados/resultados_to_be.txt con la tabla
-comparativa AS-IS vs TO-BE (README, sección 17).
-
-Requiere haber corrido antes:  python modelo/analisis_datos.py
-"""
+# Modelo de simulación TO-BE de la Mesa de Ayuda de TI (SimPy).
 
 from pathlib import Path
 
@@ -32,8 +17,8 @@ from simulacion_as_is import (
 
 BASE = Path(__file__).resolve().parent.parent
 
-NUM_ANALISTAS_TO_BE = NUM_ANALISTAS + 1  # redistribución: 1 analista adicional
-P_BOT_NIVEL0 = 0.15                      # 15% resuelto por triage automatizado
+NUM_ANALISTAS_TO_BE = NUM_ANALISTAS + 1  
+P_BOT_NIVEL0 = 0.15                    
 
 
 def variacion(as_is: float, to_be: float) -> str:
